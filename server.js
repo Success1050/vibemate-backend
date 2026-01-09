@@ -1,22 +1,20 @@
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
+import { config } from "dotenv";
 import jwt from "jsonwebtoken";
 import fetch from "node-fetch";
 import { createClient } from "@supabase/supabase-js";
 import axios from "axios";
 import { v4 as uuidv4 } from "uuid";
 
-dotenv.config();
+config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-const STREAM_API_KEY = process.env.STREAM_API_KEY || "ape3y3rstefa";
-const STREAM_API_SECRET =
-  process.env.STREAM_API_SECRET ||
-  "wd8rb2bf3aygdaupfvgkk7cf5a9x4vyaa26bcreczujgerpznrp2qbzyegvpgucr";
+const STREAM_API_KEY = process.env.STREAM_API_KEY;
+const STREAM_API_SECRET = process.env.STREAM_API_SECRET;
 
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_ANON_KEY; // service role key
@@ -44,9 +42,7 @@ app.post("/get-stream-token", (req, res) => {
   res.json({ token, apiKey: STREAM_API_KEY });
 });
 
-const PAYSTACK_SECRET_KEY =
-  process.env.PAYSTACK_SECRET_KEY ||
-  "sk_test_08c4c8182e0a15290dd364647cbc3357729d4165";
+const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY
 
 // Route to verify Paystack payment and update Supabase
 // Route to verify Paystack payment and update Supabase
@@ -163,9 +159,7 @@ app.post("/withdraw", async (req, res) => {
     const FEE_PERCENT = 15; // withdrawal fee %
     const fee = (FEE_PERCENT / 100) * amount;
     const amountToSend = amount - fee;
-    const PAYSTACK_SECRET_KEY =
-      process.env.PAYSTACK_SECRET_KEY ||
-      "sk_test_08c4c8182e0a15290dd364647cbc3357729d4165";
+    const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY
 
     // 1️⃣ Get user wallet
     const { data: wallet, error: walletError } = await supabase
